@@ -1,6 +1,15 @@
+import 'dart:io';
+
+int factorial(int n) {
+  int result = 1;
+  for (int i = 1; i <= n; i++) {
+    result *= i;
+  }
+  return result;
+}
+
 void main() {
-  print("=== Dart Math Program ===");
-  print("1. Hitung Faktorial");
-  print("2. Cek Bilangan Prima");
-  print("3. Game Tebak Angka");
+  print("Masukkan angka untuk faktorial: ");
+  int? n = int.parse(stdin.readLineSync()!);
+  print("Faktorial dari $n adalah ${factorial(n)}");
 }
