@@ -1,15 +1,15 @@
 import 'dart:io';
 
-int factorial(int n) {
-  int result = 1;
-  for (int i = 1; i <= n; i++) {
-    result *= i;
+bool isPrime(int n) {
+  if (n < 2) return false;
+  for (int i = 2; i <= n ~/ 2; i++) {
+    if (n % i == 0) return false;
   }
-  return result;
+  return true;
 }
 
 void main() {
-  print("Masukkan angka untuk faktorial: ");
+  print("Masukkan angka untuk cek prima: ");
   int? n = int.parse(stdin.readLineSync()!);
-  print("Faktorial dari $n adalah ${factorial(n)}");
+  print(isPrime(n) ? "$n adalah bilangan prima" : "$n bukan bilangan prima");
 }
